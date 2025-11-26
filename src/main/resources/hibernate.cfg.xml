@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- 
+    Archivo de configuración de Hibernate.
+
+    Aquí se definen:
+    - parámetros de conexión a la base de datos,
+    - el driver JDBC a utilizar,
+    - las credenciales,
+    - el dialecto SQL según el motor de BD,
+    - y las clases de entidad que Hibernate debe mapear.
+-->
+
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Driver JDBC de MySQL -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- URL de conexión a MySQL (base de datos bd_gimnasio) -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/supervigi
+        </property>
+
+        <!-- Usuario de MySQL -->
+        <property name="hibernate.connection.username">root</property>
+
+        <!-- Contraseña del usuario de MySQL -->
+        <property name="hibernate.connection.password"></property>
+        
+        <!-- Cantidad de conexiones -->
+        <property name="connection.pool_size">1</property>
+
+        <!-- Dialecto SQL específico para MySQL 
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>-->
+        
+        <property name="hibernate.current_session_context_class">thread</property>
+
+
+        <!-- Mostrar en consola todas las sentencias SQL ejecutadas por Hibernate -->
+        <property name="show_sql">
+            true
+        </property>
+
+        <property name="hibernate.dialect">org.hibernate.spatial.dialect.mysql.MySQLSpatialDialect</property>
+
+        <!-- Mapeo de la clases de entidades -->
+        <mapping class ="com.supervigi.entidades.User"/>
+        <mapping class ="com.supervigi.entidades.Roles"/>
+        <mapping class ="com.supervigi.entidades.Report"/>
+        <mapping class ="com.supervigi.entidades.Location"/>       
+        <mapping class ="com.supervigi.entidades.Geofence"/>       
+        
+
+
+    </session-factory>
+</hibernate-configuration>
